@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>AnimeStream - Nonton Anime Sub Indo</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ========== RESET & VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --hitam: #000000;
+            --hitam-2: #0a0a0a;
+            --hitam-3: #111111;
+            --merah: #ff0000;
+            --merah-gelap: #cc0000;
+            --merah-terang: #ff4444;
+            --abu: #333333;
+            --abu-muda: #666666;
+            --abu-terang: #999999;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--hitam);
+            color: #ffffff;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* ========== MOBILE FIRST NAVBAR ========== */
+        .navbar {
+            background: var(--hitam-2);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--merah);
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-brand i {
+            color: var(--merah);
+            font-size: 1.2rem;
+        }
+
+        .nav-brand span span {
+            color: var(--merah);
+        }
+
+        .nav-menu {
+            display: none; /* Hidden by default on mobile */
+        }
+
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .menu-toggle:active {
+            background: rgba(255,0,0,0.2);
+        }
+
+        /* Mobile menu dropdown */
+        .nav-menu.show {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--hitam-2);
+            padding: 8px;
+            border-bottom: 2px solid var(--merah);
+            z-index: 999;
+        }
+
+        .nav-menu.show .nav-item {
+            padding: 16px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        /* ========== BOTTOM NAVIGATION ========== */
+        .bottom-nav {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--hitam-2);
+            padding: 8px 4px;
+            border-top: 2px solid var(--merah);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--abu-muda);
+            text-decoration: none;
+            font-size: 11px;
+            gap: 4px;
+            padding: 8px 4px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .bottom-nav-item i {
+            font-size: 20px;
+        }
+
+        .bottom-nav-item:active {
+            background: rgba(255,0,0,0.1);
+        }
+
+        .bottom-nav-item.active {
+            color: var(--merah);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            min-height: 100vh;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {
+            height: 200px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ff0000" opacity="0.1"/><text x="10" y="55" font-family="Arial" font-size="14" fill="%23ff0000">ANIME</text></svg>');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .hero-content h1 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(255,0,0,0.3);
+            padding: 0 16px;
+        }
+
+        .hero-content p {
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        /* ========== ANIME SECTION ========== */
+        .anime-section {
+            padding: 16px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-header h2 i {
+            color: var(--merah);
+            font-size: 1rem;
+        }
+
+        .view-all {
+            color: var(--merah);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.85rem;
+            padding: 6px 10px;
+            border-radius: 16px;
+            background: rgba(255,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        .view-all:active {
+            background: rgba(255,0,0,0.3);
+        }
+
+        .view-all i {
+            font-size: 0.7rem;
+        }
+
+        /* Horizontal scroll untuk mobile */
+        .anime-grid {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 4px 0 12px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .anime-grid::-webkit-scrollbar {
+            display: none; /* Hide scrollbar on mobile */
+        }
+
+        .anime-card {
+            flex: 0 0 auto;
+            width: 130px;
+            background: var(--hitam-3);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid var(--abu);
+            scroll-snap-align: start;
+        }
+
+        .anime-card:active {
+            transform: scale(0.98);
+            border-color: var(--merah);
+        }
+
+        .anime-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .anime-info {
+            padding: 8px;
+        }
+
+        .anime-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .anime-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--merah);
+        }
+
+        .anime-meta i {
+            margin-right: 2px;
+            font-size: 0.6rem;
+        }
+
+        /* Grid untuk bookmark & genre */
+        .anime-grid.grid-view {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            overflow-x: visible;
+            padding: 0;
+        }
+
+        .anime-grid.grid-view .anime-card {
+            width: 100%;
+        }
+
+        /* ========== GENRE PAGE ========== */
+        .page-title {
+            padding: 16px 16px 8px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-title i {
+            color: var(--merah);
+            font-size: 1.2rem;
+        }
+
+        .genre-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 16px;
+        }
+
+        .genre-item {
+            background: var(--hitam-3);
+            border: 1px solid var(--abu);
+            border-radius: 10px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .genre-item:active {
+            background: var(--merah);
+            transform: scale(0.95);
+        }
+
+        .genre-item:active i,
+        .genre-item:active h3 {
+            color: var(--hitam);
+        }
+
+        .genre-item i {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+            color: var(--merah);
+        }
+
+        .genre-item h3 {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* ========== SCHEDULE PAGE ========== */
+        .schedule-container {
+            padding: 16px;
+        }
+
+        .schedule-day {
+            background: var(--hitam-3);
+            border: 1px solid var(--abu);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .day-header {
+            background: var(--merah);
+            color: var(--hitam);
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .day-anime {
+            padding: 8px;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--abu);
+            transition: all 0.2s;
+        }
+
+        .schedule-item:active {
+            background: rgba(255,0,0,0.1);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .anime-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .anime-time {
+            color: var(--merah);
+            font-weight: bold;
+            font-size: 0.8rem;
+            background: rgba(255,0,0,0.1);
+            padding: 4px 8px;
+            border-radius: 16px;
+        }
+
+        /* ========== DETAIL PAGE ========== */
+        .detail-container {
+            padding: 16px;
+        }
+
+        .detail-header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .detail-header img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--merah);
+        }
+
+        .detail-info h1 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--merah);
+        }
+
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .detail-meta span {
+            background: var(--hitam-3);
+            padding: 6px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--abu);
+            font-size: 0.75rem;
+        }
+
+        .detail-meta i {
+            color: var(--merah);
+            margin-right: 4px;
+            font-size: 0.7rem;
+        }
+
+        .detail-genres {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .genre-tag {
+            background: rgba(255,0,0,0.15);
+            color: var(--merah);
+            padding: 4px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--merah);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .btn-bookmark {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--merah);
+            color: var(--merah);
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-bookmark:active,
+        .btn-bookmark.active {
+            background: var(--merah);
+            color: var(--hitam);
+        }
+
+        .detail-synopsis {
+            background: var(--hitam-3);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--abu);
+            margin-bottom: 20px;
+        }
+
+        .detail-synopsis h3 {
+            color: var(--merah);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .detail-synopsis p {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* ========== PLAYER PAGE ========== */
+        .video-container {
+            width: 100%;
+            background: var(--hitam);
+            position: relative;
+            padding-top: 56.25%; /* 16:9 */
+        }
+
+        #anime-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--hitam);
+        }
+
+        .episode-list {
+            padding: 16px;
+        }
+
+        .episode-list h3 {
+            color: var(--merah);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .episode-item {
+            background: var(--hitam-3);
+            border: 1px solid var(--abu);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .episode-item:active {
+            background: var(--merah);
+            border-color: var(--merah);
+        }
+
+        .episode-item:active .episode-number,
+        .episode-item:active .episode-title,
+        .episode-item:active i {
+            color: var(--hitam);
+        }
+
+        .episode-number {
+            font-weight: bold;
+            color: var(--merah);
+            width: 45px;
+            font-size: 0.85rem;
+        }
+
+        .episode-title {
+            flex: 1;
+            margin: 0 10px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .episode-item i {
+            color: var(--merah);
+            font-size: 1.2rem;
+        }
+
+        /* ========== EMPTY STATE ========== */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--abu-muda);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--abu);
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 70px;
+            left: 16px;
+            right: 16px;
+            background: var(--merah);
+            color: var(--hitam);
+            padding: 12px 16px;
+            border-radius: 25px;
+            z-index: 9999;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(255,0,0,0.3);
+            animation: slideDown 0.3s ease;
+            text-align: center;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            text-align: center;
+            padding: 30px;
+            color: var(--merah);
+        }
+
+        .loading-spinner i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .card{
+    background: linear-gradient(
+        145deg,
+        #000000,
+        #000000
+    );
+    border: 1px solid #8b0000;
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 0 0 rgba(0,0,0,0),
+        0 8px 25px rgba(0,0,0,0.6);
+
+    transition: 
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border 0.3s ease;
+}
+
+/* efek hover (di HP tetap kerasa pas tap) */
+.card:hover{
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 12px rgba(255, 46, 46, 0.15),
+        0 10px 30px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255, 46, 46, 0.5);
+}
+.text-rapi {
+  color: #777;          /* warna abu */
+  font-size: 14px;      /* ukuran agak kecil */
+  line-height: 1.6;     /* jarak antar baris biar rapi */
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.3px; /* jarak huruf sedikit */
+}
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-play-circle"></i>
+                <span>SKY<span>nimee</span></span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-item active"><i class="fas fa-home"></i> Home</a>
+                <a href="#genre" class="nav-item"><i class="fas fa-tags"></i> Genre</a>
+                <a href="#schedule" class="nav-item"><i class="fas fa-calendar"></i> Jadwal</a>
+                <a href="#bookmark" class="nav-item"><i class="fas fa-bookmark"></i> Bookmark</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <h1>SKY<span style="color: #ff0000;">nimee V1</span></h1>
+                        <p>Nonton anime subtitle Indonesia</p>
+                    </div>
+                </section>
+
+
+                  <!--== BOX DEV ==-->
+                  <div class="card">
+                    <h4>
+                      INFORMASI&nbsp;&nbsp;&nbsp; :
+                    </h4><br>
+                    <p class="text-rapi">
+                      Aplikasi ini masih dalam tahap pengembangan (BETA TEST). jadi maaf atas kekurangan fitur yang ada.
+                    </p>
+                    <p class="text-rapi">
+                      Kalian bisa mengirim donatur agar kami semangan mengerjakan project &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </p>
+                    <a href="https://t.me/NazNotDev">
+                      takan ini untuk kirim donatur
+                    </a>
+                  </div>
+
+
+                <section class="anime-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-play-circle"></i> Ongoing</h2>
+                        <a href="#" class="view-all">Lihat <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    <div class="anime-grid" id="ongoing-grid"></div>
+                </section>
+
+                <section class="anime-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-check-circle"></i> Completed</h2>
+                        <a href="#" class="view-all">Lihat <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    <div class="anime-grid" id="completed-grid"></div>
+                </section>
+
+                <section class="anime-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-fire"></i> Popular</h2>
+                        <a href="#" class="view-all">Lihat <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                    <div class="anime-grid" id="popular-grid"></div>
+                </section>
+            </div>
+
+            <!-- Genre Page -->
+            <div id="genre-page" class="page">
+                <h2 class="page-title"><i class="fas fa-tags"></i> Explore Genre</h2>
+                <div class="genre-grid" id="genre-grid"></div>
+            </div>
+
+            <!-- Schedule Page -->
+            <div id="schedule-page" class="page">
+                <h2 class="page-title"><i class="fas fa-calendar"></i> Jadwal Tayang</h2>
+                <div class="schedule-container" id="schedule-container"></div>
+            </div>
+
+            <!-- Bookmark Page -->
+            <div id="bookmark-page" class="page">
+                <h2 class="page-title"><i class="fas fa-bookmark"></i> Bookmark</h2>
+                <div class="anime-grid grid-view" id="bookmark-grid"></div>
+            </div>
+
+            <!-- Detail Page -->
+            <div id="detail-page" class="page"></div>
+
+            <!-- Player Page -->
+            <div id="player-page" class="page">
+                <div class="video-container">
+                    <video id="anime-player" class="video-js" controls playsinline>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="episode-list">
+                    <h3>Daftar Episode</h3>
+                    <div id="episode-list"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="#home" class="bottom-nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#genre" class="bottom-nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Genre</span>
+            </a>
+            <a href="#schedule" class="bottom-nav-item">
+                <i class="fas fa-calendar"></i>
+                <span>Jadwal</span>
+            </a>
+            <a href="#bookmark" class="bottom-nav-item">
+                <i class="fas fa-bookmark"></i>
+                <span>Bookmark</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATA ==========
+        const animeData = [
+            {
+                id: 1,
+                title: 'Solo Leveling',
+                image: 'https://via.placeholder.com/300x400/ff0000/000000?text=Solo+Leveling',
+                rating: 9.2,
+                episode: 12,
+                status: 'Ongoing',
+                genres: ['Action', 'Fantasy', 'Adventure'],
+                synopsis: 'Sung Jin-Woo, hunter E-rank yang dijuluki "terlemah". Ia mendapatkan kemampuan unik untuk "level up" - satu-satunya hunter yang bisa melakukannya!',
+                studio: 'A-1 Pictures',
+                year: 2024
+            },
+            {
+                id: 2,
+                title: 'Jujutsu Kaisen S2',
+                image: 'https://via.placeholder.com/300x400/ff0000/000000?text=JJK+S2',
+                rating: 9.5,
+                episode: 23,
+                status: 'Ongoing',
+                genres: ['Action', 'Supernatural', 'Horror'],
+                synopsis: 'Arc Gojo\'s Past terungkap, menceritakan masa lalu Gojo Satoru dan Geto Suguru.',
+                studio: 'MAPPA',
+                year: 2023
+            },
+            {
+                id: 3,
+                title: 'Attack on Titan',
+                image: 'https://via.placeholder.com/300x400/ff0000/000000?text=AoT',
+                rating: 9.8,
+                episode: 87,
+                status: 'Completed',
+                genres: ['Action', 'Drama', 'Fantasy'],
+                synopsis: 'Kisah Eren Yeager yang bersumpat akan membasmi semua Titan.',
+                studio: 'WIT Studio, MAPPA',
+                year: 2013
+            },
+            {
+                id: 4,
+                title: 'Demon Slayer',
+                image: 'https://via.placeholder.com/300x400/ff0000/000000?text=Kimetsu',
+                rating: 9.7,
+                episode: 55,
+                status: 'Completed',
+                genres: ['Action', 'Supernatural', 'Historical'],
+                synopsis: 'Tanjiro berjuang mengembalikan adiknya Nezuko yang berubah jadi iblis.',
+                studio: 'Ufotable',
+                year: 2019
+            },
+            {
+                id: 5,
+                title: 'One Piece',
+                image: 'https://via.placeholder.com/300x400/ff0000/000000?text=One+Piece',
+                rating: 9.6,
+                episode: 1089,
+                status: 'Ongoing',
+                genres: ['Action', 'Adventure', 'Comedy'],
+                synopsis: 'Petualangan Luffy menjadi Raja Bajak Laut.',
+                studio: 'Toei Animation',
+                year: 1999
+            },
+            {
+                id: 6,
+                title: 'Spy x Family',
+                image: 'https://via.placeholder.com/300x400/ff0000/000000?text=Spy+Family',
+                rating: 9.4,
+                episode: 37,
+                status: 'Ongoing',
+                genres: ['Comedy', 'Action', 'Slice of Life'],
+                synopsis: 'Mata-mata harus membangun keluarga palsu untuk misinya.',
+                studio: 'WIT Studio',
+                year: 2022
+            }
+        ];
+
+        const genres = [
+            { name: 'Action', icon: 'fa-bolt' },
+            { name: 'Adventure', icon: 'fa-compass' },
+            { name: 'Comedy', icon: 'fa-laugh' },
+            { name: 'Drama', icon: 'fa-mask' },
+            { name: 'Fantasy', icon: 'fa-dragon' },
+            { name: 'Horror', icon: 'fa-ghost' },
+            { name: 'Romance', icon: 'fa-heart' },
+            { name: 'Sci-Fi', icon: 'fa-rocket' },
+            { name: 'Slice of Life', icon: 'fa-umbrella-beach' },
+            { name: 'Sports', icon: 'fa-futbol' },
+            { name: 'Mystery', icon: 'fa-search' },
+            { name: 'Supernatural', icon: 'fa-magic' }
+        ];
+
+        // ========== STATE ==========
+        let currentPage = 'home';
+        let bookmarks = JSON.parse(localStorage.getItem('animeBookmarks')) || [];
+        let currentAnime = null;
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHome();
+            setupNavigation();
+            renderGenreGrid();
+            renderSchedule();
+            renderBookmarks();
+        });
+
+        // ========== NAVIGATION ==========
+        function setupNavigation() {
+            // Menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navMenu.classList.toggle('show');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+
+            // Handle nav clicks
+            document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const href = item.getAttribute('href');
+                    if (href) {
+                        navigateTo(href.substring(1));
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+
+            // Handle hash change
+            window.addEventListener('hashchange', () => {
+                const hash = window.location.hash.substring(1) || 'home';
+                navigateTo(hash);
+            });
+        }
+
+        function navigateTo(page) {
+            // Update pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+            
+            const pageElement = document.getElementById(`${page}-page`);
+            if (pageElement) {
+                pageElement.classList.add('active');
+                currentPage = page;
+            }
+            
+            // Update active nav
+            updateActiveNav(page);
+        }
+
+        function updateActiveNav(page) {
+            document.querySelectorAll('.nav-item, .bottom-nav-item').forEach(item => {
+                const href = item.getAttribute('href');
+                if (href === `#${page}`) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== RENDER FUNCTIONS ==========
+        function renderHome() {
+            const ongoing = animeData.filter(a => a.status === 'Ongoing');
+            const completed = animeData.filter(a => a.status === 'Completed');
+            
+            document.getElementById('ongoing-grid').innerHTML = ongoing.map(createAnimeCard).join('');
+            document.getElementById('completed-grid').innerHTML = completed.map(createAnimeCard).join('');
+            document.getElementById('popular-grid').innerHTML = animeData.slice(0, 5).map(createAnimeCard).join('');
+            
+            // Add click handlers
+            document.querySelectorAll('.anime-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const animeId = parseInt(card.dataset.id);
+                    showAnimeDetail(animeId);
+                });
+            });
+        }
+
+        function createAnimeCard(anime) {
+            return `
+                <div class="anime-card" data-id="${anime.id}">
+                    <img src="${anime.image}" alt="${anime.title}" loading="lazy">
+                    <div class="anime-info">
+                        <h3 class="anime-title">${anime.title}</h3>
+                        <div class="anime-meta">
+                            <span><i class="fas fa-star"></i> ${anime.rating}</span>
+                            <span><i class="fas fa-film"></i> ${anime.episode}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGenreGrid() {
+            const genreGrid = document.getElementById('genre-grid');
+            if (!genreGrid) return;
+            
+            genreGrid.innerHTML = genres.map(genre => `
+                <div class="genre-item" data-genre="${genre.name}">
+                    <i class="fas ${genre.icon}"></i>
+                    <h3>${genre.name}</h3>
+                </div>
+            `).join('');
+            
+            document.querySelectorAll('.genre-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const genre = item.dataset.genre;
+                    filterByGenre(genre);
+                });
+            });
+        }
+
+        function renderSchedule() {
+            const scheduleContainer = document.getElementById('schedule-container');
+            if (!scheduleContainer) return;
+            
+            const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+            const scheduleMap = {
+                'Senin': ['One Piece', 'Detective Conan'],
+                'Selasa': ['Jujutsu Kaisen', 'Spy x Family'],
+                'Rabu': ['Demon Slayer'],
+                'Kamis': ['Attack on Titan'],
+                'Jumat': ['My Hero Academia'],
+                'Sabtu': ['Boruto', 'Black Clover'],
+                'Minggu': ['Dragon Ball Super']
+            };
+            
+            scheduleContainer.innerHTML = days.map(day => `
+                <div class="schedule-day">
+                    <div class="day-header">${day}</div>
+                    <div class="day-anime">
+                        ${(scheduleMap[day] || []).map(anime => `
+                            <div class="schedule-item">
+                                <span class="anime-name">${anime}</span>
+                                <span class="anime-time">20:00</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBookmarks() {
+            const bookmarkGrid = document.getElementById('bookmark-grid');
+            if (!bookmarkGrid) return;
+            
+            const bookmarkedAnime = animeData.filter(a => bookmarks.includes(a.id));
+            
+            if (bookmarkedAnime.length === 0) {
+                bookmarkGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bookmark"></i>
+                        <p>Belum ada bookmark</p>
+                    </div>
+                `;
+            } else {
+                bookmarkGrid.innerHTML = bookmarkedAnime.map(createAnimeCard).join('');
+                
+                document.querySelectorAll('#bookmark-page .anime-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const animeId = parseInt(card.dataset.id);
+                        showAnimeDetail(animeId);
+                    });
+                });
+            }
+        }
+
+        function showAnimeDetail(animeId) {
+            const anime = animeData.find(a => a.id === animeId);
+            if (!anime) return;
+            
+            currentAnime = anime;
+            const detailPage = document.getElementById('detail-page');
+            const isBookmarked = bookmarks.includes(anime.id);
+            
+            detailPage.innerHTML = `
+                <div class="detail-container">
+                    <div class="detail-header">
+                        <img src="${anime.image}" alt="${anime.title}">
+                        <div class="detail-info">
+                            <h1>${anime.title}</h1>
+                            <div class="detail-meta">
+                                <span><i class="fas fa-star"></i> ${anime.rating}</span>
+                                <span><i class="fas fa-film"></i> ${anime.episode} eps</span>
+                                <span><i class="fas fa-tag"></i> ${anime.status}</span>
+                                <span><i class="fas fa-calendar"></i> ${anime.year}</span>
+                            </div>
+                            <div class="detail-genres">
+                                ${anime.genres.map(g => `<span class="genre-tag">${g}</span>`).join('')}
+                            </div>
+                            <button class="btn-bookmark ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(${anime.id})">
+                                <i class="fas fa-bookmark"></i>
+                                ${isBookmarked ? 'Tersimpan' : 'Simpan'}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="detail-synopsis">
+                        <h3>Sinopsis</h3>
+                        <p>${anime.synopsis}</p>
+                        <p style="margin-top: 10px; color: #999;">Studio: ${anime.studio}</p>
+                    </div>
+                    <div class="episode-list">
+                        <h3>Episode</h3>
+                        ${generateEpisodeList(anime)}
+                    </div>
+                </div>
+            `;
+            
+            navigateTo('detail');
+        }
+
+        function generateEpisodeList(anime) {
+            let episodes = '';
+            const totalEpisodes = Math.min(anime.episode, 12);
+            
+            for (let i = 1; i <= totalEpisodes; i++) {
+                episodes += `
+                    <div class="episode-item" onclick="playEpisode(${anime.id}, ${i})">
+                        <span class="episode-number">EP ${i}</span>
+                        <span class="episode-title">Episode ${i}</span>
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                `;
+            }
+            
+            return episodes;
+        }
+
+        function playEpisode(animeId, episode) {
+            const player = document.getElementById('anime-player');
+            const anime = animeData.find(a => a.id === animeId);
+            
+            // Dummy video
+            player.innerHTML = `<source src="https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_1MB.mp4" type="video/mp4">`;
+            player.load();
+            
+            // Update episode list
+            const episodeListDiv = document.getElementById('episode-list');
+            episodeListDiv.innerHTML = generateEpisodeList(anime);
+            
+            navigateTo('player');
+        }
+
+        function toggleBookmark(animeId) {
+            const index = bookmarks.indexOf(animeId);
+            if (index === -1) {
+                bookmarks.push(animeId);
+                showNotification('✓ Ditambahkan ke bookmark');
+            } else {
+                bookmarks.splice(index, 1);
+                showNotification('✗ Dihapus dari bookmark');
+            }
+            
+            localStorage.setItem('animeBookmarks', JSON.stringify(bookmarks));
+            
+            // Update button if on detail page
+            const bookmarkBtn = document.querySelector('.btn-bookmark');
+            if (bookmarkBtn) {
+                if (bookmarks.includes(animeId)) {
+                    bookmarkBtn.classList.add('active');
+                    bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i> Tersimpan';
+                } else {
+                    bookmarkBtn.classList.remove('active');
+                    bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i> Simpan';
+                }
+            }
+            
+            // Update bookmark page
+            if (currentPage === 'bookmark') {
+                renderBookmarks();
+            }
+        }
+
+        function filterByGenre(genre) {
+            const filtered = animeData.filter(a => a.genres.includes(genre));
+            showNotification(`Genre ${genre}: ${filtered.length} anime`);
+        }
+
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => notif.remove(), 300);
+            }, 2000);
+        }
+
+        // Export functions
+        window.toggleBookmark = toggleBookmark;
+        window.playEpisode = playEpisode;
+    </script>
+</body>
+</html>
